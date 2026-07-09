@@ -11,9 +11,6 @@ export default function Footer() {
         <p className="text-secondary text-sm font-light">
           &copy; {new Date().getFullYear()} Daniel Angulo. {t.footer.rights}
         </p>
-        <p className="text-zinc-600 text-[10px] mt-4 font-medium tracking-widest uppercase">
-          {t.footer.madeBy}
-        </p>
       </div>
     </footer>
   );
