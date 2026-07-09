@@ -15,16 +15,16 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
     <>
       <section className="py-32 relative bg-black" id="about">
         {/* Studio Background */}
-        <div 
+        <div
           className="absolute inset-0 z-0 opacity-40 bg-[url('/estudio.jpg')] bg-cover bg-center bg-no-repeat"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black z-0" />
 
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            
+
             {/* Bio Text */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -35,7 +35,7 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
                 <h2 className="text-4xl md:text-6xl font-semibold tracking-tighter text-primary">{t.about.title}</h2>
                 <p className="text-xl text-secondary mt-2 tracking-tight">{t.about.subtitle}</p>
               </div>
-              
+
               <div className="space-y-6 text-lg text-secondary font-light leading-relaxed">
                 <p>{t.about.bio1}</p>
                 <p>{t.about.bio2}</p>
@@ -49,7 +49,7 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
             </motion.div>
 
             {/* Images Grid */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -73,7 +73,7 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
                   )}
                 </div>
               </div>
-              
+
               {/* Recording Session Video */}
               <div className="h-full rounded-[2rem] overflow-hidden bg-surface relative mt-12 shadow-2xl">
                 <video autoPlay loop muted playsInline onEnded={(e) => e.currentTarget.play()} className="absolute inset-0 w-full h-full object-cover">
@@ -103,23 +103,23 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
               className="bg-surface relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[2rem] border border-white/10 shadow-2xl p-8"
               onClick={e => e.stopPropagation()}
             >
-              <button 
+              <button
                 onClick={() => setShowGallery(false)}
                 className="absolute top-6 right-6 z-10 bg-black/50 hover:bg-black/80 p-2 rounded-full text-white transition-colors backdrop-blur-lg border border-white/10"
               >
                 <X className="w-5 h-5" />
               </button>
-              
+
               <h2 className="text-3xl font-semibold text-primary mb-8">{t.gallery.title}</h2>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {galleryImages.map((img, idx) => (
                   <div key={img.id} className="relative aspect-square rounded-2xl overflow-hidden bg-black border border-white/5 shadow-lg">
-                    <Image 
-                      src={img.image_url} 
-                      alt={`Gallery ${idx}`} 
-                      fill 
-                      className="object-cover hover:scale-105 transition-transform duration-700 ease-out" 
+                    <Image
+                      src={img.image_url}
+                      alt={`Gallery ${idx}`}
+                      fill
+                      className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   </div>
