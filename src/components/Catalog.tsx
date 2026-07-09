@@ -20,8 +20,8 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
             >
               <h2 className="text-4xl md:text-6xl font-semibold tracking-tighter text-primary mb-4">{t.catalog.title}</h2>
               <p className="text-secondary font-light max-w-2xl mx-auto text-lg tracking-tight">
@@ -35,22 +35,22 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
               <motion.div
                 key={project.id}
                 onClick={() => setSelectedProject(project)}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="group bg-surface-light rounded-[2rem] overflow-hidden hover:bg-surface transition-colors duration-500 flex flex-col border border-white/5 cursor-pointer shadow-lg hover:shadow-2xl"
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+                className="group bg-surface-light rounded-[2rem] overflow-hidden hover:bg-surface transition-all duration-300 flex flex-col border border-white/5 cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-1"
               >
                 {/* Image Container */}
                 <div className="relative h-72 bg-surface overflow-hidden">
                   {project.image_url ? (
-                    <Image src={project.image_url} alt={project.title} fill className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
+                    <Image src={project.image_url} alt={project.title} fill className="object-cover transition-transform duration-500 ease-out group-hover:scale-105" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-secondary text-sm">
                       {t.catalog.coverPlaceholder}: {project.title}
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 pointer-events-none" />
                 </div>
 
                 {/* Content */}

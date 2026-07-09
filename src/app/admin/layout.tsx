@@ -12,13 +12,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   useEffect(() => {
     const checkUser = async () => {
       const { data: { session } } = await supabase.auth.getSession();
-      
+
       if (!session && pathname !== '/admin/login') {
         router.push('/admin/login');
       } else if (session && pathname === '/admin/login') {
         router.push('/admin');
       }
-      
+
       setLoading(false);
     };
 
@@ -42,10 +42,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Admin Nav */}
       {pathname !== '/admin/login' && (
         <nav className="border-b border-white/10 p-4 flex justify-between items-center glass">
-          <div className="font-bold tracking-widest uppercase text-sm">Daniel Angulo <span className="text-accent">Admin</span></div>
-          <button 
+          <a href="" className="font-bold tracking-widest uppercase text-sm">A  D  M  I  N</a>
+          <button
             onClick={() => supabase.auth.signOut()}
-            className="text-sm text-zinc-400 hover:text-white transition-colors"
+            className="text-sm text-zinc-400 hover:text-white transition-colors bg-color-accent/10 px-4 py-2 rounded-full border border-white/10 backdrop-blur-xl"
           >
             Cerrar Sesión
           </button>

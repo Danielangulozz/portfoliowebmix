@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Daniel Angulo | Mix & Mastering Engineer',
   description: 'Productor Musical, Ingeniero de Mezcla y Mastering con más de 4 años de experiencia.',
   openGraph: {
-    title: 'Daniel Angulo | Elite Mix & Mastering',
+    title: 'Daniel Angulo | Mix & Mastering',
     description: 'Productor Musical, Ingeniero de Mezcla y Mastering.',
     url: 'https://tudominio.com',
     siteName: 'Daniel Angulo Studio',

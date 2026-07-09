@@ -9,12 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#000000",
-        surface: "#1d1d1f",
-        "surface-light": "#2d2d2f",
-        primary: "#f5f5f7",
-        secondary: "#86868b",
-        accent: "#ffffff",
+        background: "#000000", // Color de fondo principal (negro puro)
+        surface: "#18181b", // Color de las tarjetas/paneles (un gris muy oscuro, tipo zinc-900)
+        "surface-light": "#27272a", // Un gris un poco más claro para hover o detalles (zinc-800)
+        primary: "#ffffff", // Color principal para textos (blanco puro para mayor contraste)
+        secondary: "#a1a1aa", // Color secundario para textos descriptivos (gris claro, zinc-400, más legible)
+        accent: "#ffffff", // Color de acento
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

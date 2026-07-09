@@ -61,7 +61,7 @@ export default function AdminDashboard() {
       if (uploadError) throw uploadError;
 
       const { data } = supabase.storage.from('portfolio-media').getPublicUrl(filePath);
-      
+
       const { error: dbError } = await supabase.from('gallery').insert({
         image_url: data.publicUrl
       });
@@ -87,35 +87,35 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 mt-20 px-6 pb-32">
-      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-        <h1 className="text-3xl font-bold">Panel de Control</h1>
+    <div className="max-w-5xl mx-auto space-y-8 mt-20 px-6 pb-32 min-h-screen bg-color-accent ">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 bg-color-accent/20 p-8 glass-panel rounded-3xl">
+        <h1 className="text-3xl font-bold">Panel</h1>
         <div className="flex gap-4">
-          <button 
+          <button
             onClick={() => setActiveTab('projects')}
             className={`px-6 py-2 rounded-full transition-colors font-semibold text-sm ${activeTab === 'projects' ? 'bg-white text-black' : 'bg-surface text-secondary hover:text-white'}`}
           >
             Proyectos
           </button>
-          <button 
+          <button
             onClick={() => setActiveTab('gallery')}
             className={`px-6 py-2 rounded-full transition-colors font-semibold text-sm ${activeTab === 'gallery' ? 'bg-white text-black' : 'bg-surface text-secondary hover:text-white'}`}
           >
-            Galería (Sobre Mí)
+            Galería
           </button>
         </div>
       </div>
 
       {activeTab === 'projects' && (
-        <div className="space-y-6">
+        <div className="space-y-6 bg-color-accent/20 border border-white/20 p-8 rounded-3xl">
           <div className="flex justify-between items-center border-b border-white/10 pb-4">
             <h2 className="text-xl font-semibold">Proyectos Publicados</h2>
-            <button 
+            <button
               onClick={() => {
                 setEditingProject(null);
                 setShowForm(!showForm);
               }}
-              className="bg-white hover:bg-zinc-200 text-black px-6 py-2 rounded-full transition-colors font-semibold text-sm"
+              className="bg-white hover:bg-purple-600 text-black px-6 py-2 rounded-full transition-colors font-semibold text-sm"
             >
               {showForm ? 'Cancelar' : '+ Nuevo Proyecto'}
             </button>
@@ -123,13 +123,13 @@ export default function AdminDashboard() {
 
           {showForm ? (
             <div className="bg-surface p-8 rounded-3xl border border-white/5 shadow-2xl">
-              <ProjectForm 
+              <ProjectForm
                 initialData={editingProject}
                 onSuccess={() => {
                   setShowForm(false);
                   setEditingProject(null);
                   fetchData();
-                }} 
+                }}
               />
             </div>
           ) : (
@@ -156,13 +156,13 @@ export default function AdminDashboard() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <button 
+                        <button
                           onClick={() => handleEditProject(p)}
                           className="text-secondary hover:text-primary text-sm px-4 py-2 transition-colors"
                         >
                           Editar
                         </button>
-                        <button 
+                        <button
                           onClick={() => handleDeleteProject(p.id, p.title)}
                           className="text-red-400 hover:text-red-300 text-sm px-4 py-2 transition-colors"
                         >
@@ -187,7 +187,7 @@ export default function AdminDashboard() {
               <input type="file" accept="image/*" className="hidden" onChange={handleUploadGalleryImage} disabled={uploadingGallery} />
             </label>
           </div>
-          
+
           <p className="text-sm text-secondary">Estas imágenes aparecerán aleatoriamente o en orden en la cuadrícula de la sección "Sobre Mí".</p>
 
           {loading ? (
@@ -202,7 +202,7 @@ export default function AdminDashboard() {
                 <div key={g.id} className="group relative aspect-square bg-surface rounded-2xl overflow-hidden border border-white/5">
                   <img src={g.image_url} alt="Gallery" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <button 
+                    <button
                       onClick={() => handleDeleteGalleryImage(g.id)}
                       className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full font-medium text-sm transition-colors shadow-lg"
                     >
