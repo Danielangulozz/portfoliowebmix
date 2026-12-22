@@ -1,1 +1,12 @@
+# dependencias
 node_modules
+
+# compilación de Next.js
+.next
+out
+*.tsbuildinfo
+
+# varios
+.DS_Store
+npm-debug.log*
+.vercel
