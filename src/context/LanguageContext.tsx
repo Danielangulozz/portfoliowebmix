@@ -16,26 +16,32 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  // El servidor siempre envía la página completa en español (así la ven Google y las
+  // vistas previas de enlaces). Si la persona eligió inglés antes, se cambia al cargar.
   const [language, setLanguage] = useState<Language>('es');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Check if user has a preference saved
-    const savedLang = localStorage.getItem('lang') as Language;
-    if (savedLang && (savedLang === 'es' || savedLang === 'en')) {
-      setLanguage(savedLang);
+    try {
+      if (localStorage.getItem('lang') === 'en') setLanguage('en');
+    } catch {
+      // Almacenamiento bloqueado: se queda en español.
     }
-    setMounted(true);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);
-    localStorage.setItem('lang', lang);
+    try {
+      localStorage.setItem('lang', lang);
+    } catch {
+      // Almacenamiento bloqueado: el cambio vale solo para esta visita.
+    }
   };
 
   const t = language === 'es' ? es : en;
-
-  if (!mounted) return <div className="min-h-screen bg-black" />; // Prevent hydration mismatch
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>

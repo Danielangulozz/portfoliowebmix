@@ -1,9 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { publishChanges } from '@/lib/publish';
+import { parseRoles } from '@/lib/roles';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import { ProjectRow } from '@/types/database';
+
+const MAX_AUDIO_MB = 8;
 
 export default function ProjectForm({ onSuccess, initialData }: { onSuccess: () => void, initialData?: ProjectRow | null }) {
   const [loading, setLoading] = useState(false);
@@ -12,7 +16,7 @@ export default function ProjectForm({ onSuccess, initialData }: { onSuccess: () 
   // Text Fields
   const [title, setTitle] = useState(initialData?.title || '');
   const [artist, setArtist] = useState(initialData?.artist || '');
-  const [selectedRoles, setSelectedRoles] = useState<string[]>(initialData?.role ? initialData.role.split(',').map(r => r.trim()) : []);
+  const [selectedRoles, setSelectedRoles] = useState<string[]>(parseRoles(initialData?.role));
   const [description, setDescription] = useState(initialData?.description || '');
   const [descriptionEn, setDescriptionEn] = useState(initialData?.description_en || '');
   
@@ -35,7 +39,7 @@ export default function ProjectForm({ onSuccess, initialData }: { onSuccess: () 
     if (initialData) {
       setTitle(initialData.title);
       setArtist(initialData.artist);
-      setSelectedRoles(initialData.role ? initialData.role.split(',').map(r => r.trim()) : []);
+      setSelectedRoles(parseRoles(initialData.role));
       setDescription(initialData.description || '');
       setDescriptionEn(initialData.description_en || '');
       setSpotifyUrl(initialData.spotify_url || '');
@@ -97,6 +101,7 @@ export default function ProjectForm({ onSuccess, initialData }: { onSuccess: () 
         if (error) throw error;
       }
 
+      await publishChanges();
       alert(initialData ? 'Proyecto actualizado con éxito' : 'Proyecto subido con éxito');
       onSuccess();
       router.refresh();
@@ -106,6 +111,9 @@ export default function ProjectForm({ onSuccess, initialData }: { onSuccess: () 
       setLoading(false);
     }
   };
+
+  const heavyAudio = [audioUnmixed, audioMastered].some(file => file && file.size > MAX_AUDIO_MB * 1024 * 1024);
+  const incompletePair = Boolean(audioUnmixed || existingUnmixed) !== Boolean(audioMastered || existingMastered);
 
   const previewImage = coverImage ? URL.createObjectURL(coverImage) : existingImage;
 
@@ -177,6 +185,12 @@ export default function ProjectForm({ onSuccess, initialData }: { onSuccess: () 
               <input type="file" accept="image/*" onChange={e => setCoverImage(e.target.files?.[0] || null)} className="text-xs text-zinc-400 w-full" />
               {coverImage && <p className="text-xs text-green-400 mt-2">Nuevo archivo seleccionado: {coverImage.name}</p>}
             </div>
+
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Para la comparativa A/B exporta el mismo fragmento (30 a 60 segundos) de las dos versiones, desde el mismo punto de inicio y en MP3 a 256 kbps. El volumen se iguala solo.
+            </p>
+            {heavyAudio && <p className="text-xs text-amber-400">Hay un audio de más de {MAX_AUDIO_MB} MB: tardará en cargar, sobre todo en celulares.</p>}
+            {incompletePair && <p className="text-xs text-amber-400">Falta una de las dos versiones: la comparativa no se mostrará en la página.</p>}
 
             {/* Audio Unmixed */}
             <div className="p-4 border border-dashed border-white/20 rounded-xl bg-white/5">

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -34,8 +35,10 @@ export default function LoginPage() {
     <section className="relative min-h-screen bg-black flex items-center justify-center">
       {/* Imagen de fondo del estudio */}
       <div
-        className="absolute inset-0 z-0 opacity-40 md:opacity-60 bg-[url('/estudio.jpg')] bg-cover bg-center bg-no-repeat pointer-events-none"
-      />
+        className="absolute inset-0 z-0 opacity-40 md:opacity-60 pointer-events-none"
+      >
+        <Image src="/estudio.jpg" alt="" fill sizes="100vw" quality={60} className="object-cover" />
+      </div>
       {/* Gradiente oscuro sobre la imagen para mejorar la lectura del texto */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black z-0 pointer-events-none" />
 

@@ -2,7 +2,22 @@ export const es = {
   nav: {
     about: 'Sobre Mí',
     portfolio: 'Portafolio',
-    contact: 'Contacto'
+    contact: 'Contacto',
+    label: 'Principal',
+    skip: 'Saltar al contenido'
+  },
+  common: {
+    close: 'Cerrar'
+  },
+  ab: {
+    title: 'Comparativa A/B',
+    hint: 'Desliza para escuchar la diferencia de mezcla',
+    play: 'Reproducir comparación',
+    pause: 'Pausar comparación',
+    slider: 'Balance entre la versión sin mezclar y la masterizada',
+    matched: 'Volumen igualado para comparar solo el sonido.',
+    loading: 'Cargando audio…',
+    error: 'No se pudo cargar el audio. Inténtalo de nuevo.'
   },
   hero: {
     subtitle: 'Productor • Mezcla • Mastering • Grabación',
@@ -31,14 +46,14 @@ export const es = {
     description: 'Explora algunas de las producciones en las que he aportado mi visión y técnica.',
     coverPlaceholder: 'Sin Portada',
     listenSpotify: 'Escuchar en Spotify',
-    abComparison: 'Comparación A/B',
     aboutProject: 'Acerca del Proyecto',
     viewDetails: 'Ver Detalles'
   },
   gallery: {
     title: 'Galería de Estudio',
     morePhotos: '+ {count} Fotos',
-    morePhotosSoon: 'Más fotos pronto...'
+    morePhotosSoon: 'Más fotos pronto...',
+    photoAlt: 'Daniel Angulo en el estudio, foto {n}'
   },
   playlist: {
     title: 'Mis Colaboraciones',

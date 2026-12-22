@@ -1,14 +1,33 @@
 import './globals.css';
 import { Inter } from 'next/font/google';
-import type { Metadata } from 'next';
-import { LanguageProvider } from '@/context/LanguageContext';
-import LanguageSelector from '@/components/LanguageSelector';
+import type { Metadata, Viewport } from 'next';
+import Providers from '@/components/Providers';
+import { site } from '@/lib/site';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
+const title = 'Daniel Angulo | Mix & Mastering Engineer';
+const description =
+  'Productor musical e ingeniero de mezcla y mastering con más de 4 años de experiencia. Escucha el antes y el después de mis mezclas.';
+
 export const metadata: Metadata = {
-  title: 'Daniel Angulo | Mix & Mastering Engineer',
-  description: 'Productor Musical, Ingeniero de Mezcla y Mastering con 4 años de experiencia creando sonido de nivel mundial.',
+  metadataBase: new URL(site.url),
+  title,
+  description,
+  // La imagen para compartir es app/opengraph-image.jpg
+  openGraph: {
+    title,
+    description,
+    siteName: site.name,
+    locale: 'es_CO',
+    alternateLocale: 'en_US',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#000000',
 };
 
 export default function RootLayout({
@@ -19,10 +38,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={inter.variable}>
       <body className="font-sans antialiased bg-black text-[#f5f5f7] selection:bg-white selection:text-black">
-        <LanguageProvider>
-          <LanguageSelector />
-          {children}
-        </LanguageProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

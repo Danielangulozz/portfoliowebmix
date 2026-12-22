@@ -2,7 +2,10 @@
 
 import { Mail, Instagram, MessageCircle, Video } from 'lucide-react';
 import { motion } from 'framer-motion';
+import BackgroundVideo from '@/components/BackgroundVideo';
 import { useLanguage } from '@/context/LanguageContext';
+import { HERO_VIDEO } from '@/lib/media';
+import { site } from '@/lib/site';
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -10,17 +13,10 @@ export default function Contact() {
   return (
     <section className="py-32 relative bg-black overflow-hidden" id="contacto">
       {/* Video Background */}
-      <video 
-        autoPlay 
-        loop 
-        muted 
-        playsInline 
-        onEnded={(e) => e.currentTarget.play()}
-        className="absolute inset-0 w-full h-full object-cover z-0 opacity-20"
-      >
-        <source src="/video1.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black z-0" />
+      <div className="absolute inset-0 opacity-20">
+        <BackgroundVideo sources={HERO_VIDEO} />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black" />
 
       <div className="container mx-auto px-6 max-w-4xl relative z-10">
         <motion.div 
@@ -40,9 +36,9 @@ export default function Contact() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4 w-full">
             <a 
               href="mailto:danielangulomz26@gmail.com"
-              className="flex items-center gap-3 px-8 py-4 rounded-full bg-surface hover:bg-surface-light border border-white/10 text-primary font-medium transition-colors w-full sm:w-auto justify-center shadow-sm"
+              className="flex items-center gap-2 sm:gap-3 px-4 sm:px-8 py-4 rounded-full bg-surface hover:bg-surface-light border border-white/10 text-primary text-[13px] sm:text-base font-medium transition-colors w-full sm:w-auto justify-center shadow-sm break-all"
             >
-              <Mail className="w-5 h-5" />
+              <Mail className="w-5 h-5 shrink-0" />
               danielangulomz26@gmail.com
             </a>
             
@@ -62,10 +58,12 @@ export default function Contact() {
               <Instagram className="w-6 h-6" />
               <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">Instagram</span>
             </a>
-            <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-primary transition-colors flex flex-col items-center gap-3">
-              <Video className="w-6 h-6" />
-              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">TikTok</span>
-            </a>
+            {site.tiktok && (
+              <a href={site.tiktok} target="_blank" rel="noopener noreferrer" className="text-secondary hover:text-primary transition-colors flex flex-col items-center gap-3">
+                <Video className="w-6 h-6" />
+                <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">TikTok</span>
+              </a>
+            )}
           </div>
         </motion.div>
       </div>

@@ -7,10 +7,15 @@ import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
 import ABPlayer from '@/components/ABPlayer';
 import { X } from 'lucide-react';
+import { getABPair } from '@/lib/abClips';
+import { parseRoles, roleLabel } from '@/lib/roles';
+import { useDialog } from '@/lib/useDialog';
 
 export default function Catalog({ projects }: { projects: ProjectRow[] }) {
   const { t, language } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectRow | null>(null);
+  const dialogRef = useDialog(selectedProject !== null, () => setSelectedProject(null));
+  const selectedPair = selectedProject && getABPair(selectedProject);
 
   return (
     <>
@@ -30,16 +35,16 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
             </motion.div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Con uno o dos proyectos la grilla se centra, para que no quede un hueco a la derecha */}
+          <div className={`grid grid-cols-1 md:grid-cols-2 gap-8 ${projects.length < 3 ? 'max-w-4xl mx-auto' : 'lg:grid-cols-3'}`}>
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
-                onClick={() => setSelectedProject(project)}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
-                className="group bg-surface-light rounded-[2rem] overflow-hidden hover:bg-surface transition-all duration-300 flex flex-col border border-white/5 cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-1"
+                className="group relative bg-surface-light rounded-[2rem] overflow-hidden hover:bg-surface transition-all duration-300 flex flex-col border border-white/5 focus-within:border-white/40 shadow-lg hover:shadow-2xl hover:-translate-y-1"
               >
                 {/* Image Container */}
                 <div className="relative h-72 bg-surface overflow-hidden">
@@ -54,22 +59,30 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
                 </div>
 
                 {/* Content */}
-                <div className="p-8 flex-1 flex flex-col pointer-events-none">
+                <div className="p-6 sm:p-8 flex-1 flex flex-col">
                   <div>
                     <h3 className="text-2xl font-semibold text-primary tracking-tight">{project.title}</h3>
                     <p className="text-secondary mt-1">{project.artist}</p>
                   </div>
                   
                   <p className="text-[10px] text-secondary uppercase tracking-[0.2em] font-semibold mt-4">
-                    {project.role.split(',').map(r => (t as any).roles?.[r.trim()] || r.trim()).join(', ')}
+                    {parseRoles(project.role).map((r) => roleLabel(r, t.roles)).join(', ')}
                   </p>
                   
                   <p className="text-sm text-secondary font-light line-clamp-2 mt-4 leading-relaxed">
                     {language === 'en' && project.description_en ? project.description_en : project.description}
                   </p>
                   
-                  <div className="mt-6 text-sm text-primary font-medium tracking-tight border-t border-white/5 pt-4">
-                    {t.catalog.viewDetails} &rarr;
+                  <div className="mt-auto pt-6">
+                    {/* after:inset-0 hace que toda la tarjeta sea el área del botón */}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      aria-label={`${t.catalog.viewDetails}: ${project.title}`}
+                      className="w-full text-left text-sm text-primary font-medium tracking-tight border-t border-white/5 pt-4 outline-none after:absolute after:inset-0 after:content-['']"
+                    >
+                      {t.catalog.viewDetails} &rarr;
+                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -85,7 +98,7 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
@@ -93,17 +106,25 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="bg-surface relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2rem] border border-white/10 shadow-2xl flex flex-col"
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-title"
+              tabIndex={-1}
+              className="outline-none bg-surface relative w-full max-w-4xl max-h-[90dvh] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl flex flex-col"
               onClick={e => e.stopPropagation()}
             >
               {/* Close Button */}
-              <button 
+              <button
+                type="button"
+                aria-label={t.common.close}
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-6 right-6 z-10 bg-black/50 hover:bg-black/80 p-2 rounded-full text-white transition-colors backdrop-blur-lg border border-white/10"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 bg-black/50 hover:bg-black/80 p-2 rounded-full text-white transition-colors backdrop-blur-lg border border-white/10"
               >
                 <X className="w-5 h-5" />
               </button>
 
+              <div className="overflow-y-auto overscroll-contain">
               {/* Cover Image */}
               <div className="relative h-64 sm:h-80 w-full shrink-0 bg-black">
                 {selectedProject.image_url ? (
@@ -117,29 +138,23 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
               </div>
 
               {/* Modal Content */}
-              <div className="p-8 sm:p-12 space-y-8 flex-1">
+              <div className="p-6 sm:p-12 space-y-8">
                 <div>
-                  <h2 className="text-3xl sm:text-5xl font-semibold tracking-tighter text-primary">{selectedProject.title}</h2>
+                  <h2 id="project-title" className="text-3xl sm:text-5xl font-semibold tracking-tighter text-primary">{selectedProject.title}</h2>
                   <p className="text-xl sm:text-2xl text-secondary mt-2 font-light">{selectedProject.artist}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  {selectedProject.role.split(',').map((r) => (
+                  {parseRoles(selectedProject.role).map((r) => (
                     <div key={r} className="px-4 py-2 rounded-full bg-white/5 text-sm text-primary border border-white/5">
-                      {(t as any).roles?.[r.trim()] || r.trim()}
+                      {roleLabel(r, t.roles)}
                     </div>
                   ))}
                 </div>
 
                 {/* A/B Player */}
-                {selectedProject.audio_unmixed_url && selectedProject.audio_mastered_url && (
-                  <div className="bg-black/40 rounded-3xl p-6 border border-white/5">
-                    <h3 className="text-sm uppercase tracking-widest text-secondary font-semibold mb-6">{t.catalog.abComparison}</h3>
-                    <ABPlayer 
-                      unmixedAudioSrc={selectedProject.audio_unmixed_url}
-                      masteredAudioSrc={selectedProject.audio_mastered_url}
-                    />
-                  </div>
+                {selectedPair && (
+                  <ABPlayer unmixedAudioSrc={selectedPair.unmixed} masteredAudioSrc={selectedPair.mastered} />
                 )}
 
                 <div className="space-y-4">
@@ -150,7 +165,7 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
                 </div>
 
                 {/* External Links */}
-                <div className="pt-8 flex gap-4 border-t border-white/5">
+                <div className="pt-8 flex flex-wrap gap-4 border-t border-white/5">
                   {selectedProject.spotify_url && (
                     <a href={selectedProject.spotify_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-full bg-[#1DB954] hover:bg-[#1ed760] text-black font-semibold transition-colors">
                       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
@@ -170,6 +185,7 @@ export default function Catalog({ projects }: { projects: ProjectRow[] }) {
                     </a>
                   )}
                 </div>
+              </div>
               </div>
             </motion.div>
           </motion.div>

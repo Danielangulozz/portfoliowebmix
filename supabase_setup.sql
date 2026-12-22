@@ -1,4 +1,5 @@
 -- Ejecuta este script en el SQL Editor de tu Dashboard de Supabase
+-- Después ejecuta supabase_security.sql: las políticas de aquí dejan escribir a cualquier usuario registrado.
 
 -- 1. Crear tabla de proyectos
 CREATE TABLE public.projects (

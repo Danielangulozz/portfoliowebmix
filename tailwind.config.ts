@@ -19,6 +19,16 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
+      keyframes: {
+        // Empieza casi invisible (no en 0) para que el navegador cuente el título desde el primer cuadro
+        rise: {
+          from: { opacity: "0.01", transform: "translateY(24px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+      },
+      animation: {
+        rise: "rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both",
+      },
     },
   },
   plugins: [],

@@ -31,6 +31,7 @@ export default function SpotifyPlaylist() {
           className="rounded-[2rem] overflow-hidden bg-surface-light border border-white/5"
         >
           <iframe
+            title={`Spotify: ${t.playlist.title}`}
             src="https://open.spotify.com/embed/playlist/0Dn8slHsmqzmyDPZlCRX3V?utm_source=generator&theme=0"
             width="100%"
             height="450"

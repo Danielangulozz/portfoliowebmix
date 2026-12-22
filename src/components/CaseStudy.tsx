@@ -5,11 +5,15 @@ import ABPlayer from '@/components/ABPlayer';
 import { ProjectRow } from '@/types/database';
 import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
+import { getABPair } from '@/lib/abClips';
+import { parseRoles, roleLabel } from '@/lib/roles';
 
 export default function CaseStudy({ featuredProject }: { featuredProject: ProjectRow | null }) {
   const { t, language } = useLanguage();
 
   if (!featuredProject) return null;
+
+  const pair = getABPair(featuredProject);
 
   return (
     <section className="py-32 relative overflow-hidden bg-black" id="casestudy">
@@ -20,7 +24,7 @@ export default function CaseStudy({ featuredProject }: { featuredProject: Projec
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-4"
+            className="space-y-4 md:flex-1"
           >
             <span className="text-secondary tracking-widest uppercase text-xs font-semibold">{t.casestudy.tag}</span>
             <h2 className="text-5xl md:text-6xl font-semibold tracking-tighter text-primary">{featuredProject.artist} <br/><span className="text-secondary">{featuredProject.title}</span></h2>
@@ -30,11 +34,11 @@ export default function CaseStudy({ featuredProject }: { featuredProject: Projec
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2 md:max-w-md md:justify-end"
           >
-            {featuredProject.role.split(',').map((r) => (
+            {parseRoles(featuredProject.role).map((r) => (
               <div key={r} className="px-5 py-2 rounded-full bg-surface text-sm text-primary border border-white/5">
-                {(t as any).roles?.[r.trim()] || r.trim()}
+                {roleLabel(r, t.roles)}
               </div>
             ))}
           </motion.div>
@@ -47,7 +51,7 @@ export default function CaseStudy({ featuredProject }: { featuredProject: Projec
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="relative h-[600px] w-full rounded-[2rem] overflow-hidden group bg-surface border border-white/5"
+            className="relative h-[420px] md:h-[600px] w-full rounded-[2rem] overflow-hidden group bg-surface border border-white/5"
           >
             {featuredProject.image_url ? (
               <Image src={featuredProject.image_url} alt={featuredProject.title} fill className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" sizes="(max-width: 1024px) 100vw, 50vw" />
@@ -75,12 +79,11 @@ export default function CaseStudy({ featuredProject }: { featuredProject: Projec
             </div>
 
             {/* A/B Player */}
-            <div className="pt-6 border-t border-surface">
-               <ABPlayer 
-                  unmixedAudioSrc={featuredProject.audio_unmixed_url!} 
-                  masteredAudioSrc={featuredProject.audio_mastered_url!} 
-                />
-            </div>
+            {pair && (
+              <div className="pt-6 border-t border-surface">
+                <ABPlayer unmixedAudioSrc={pair.unmixed} masteredAudioSrc={pair.mastered} />
+              </div>
+            )}
             
           </motion.div>
         </div>

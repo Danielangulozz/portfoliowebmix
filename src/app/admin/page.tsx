@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import ProjectForm from '@/components/admin/ProjectForm';
+import { publishChanges } from '@/lib/publish';
 import { supabase } from '@/lib/supabase';
 import { ProjectRow, GalleryRow } from '@/types/database';
 
@@ -33,6 +34,7 @@ export default function AdminDashboard() {
     try {
       const { error } = await supabase.from('projects').delete().eq('id', id);
       if (error) throw error;
+      await publishChanges();
       fetchData();
     } catch (error: any) {
       alert('Error al eliminar: ' + error.message);
@@ -67,6 +69,7 @@ export default function AdminDashboard() {
       });
 
       if (dbError) throw dbError;
+      await publishChanges();
       fetchData();
     } catch (error: any) {
       alert('Error al subir imagen: ' + error.message);
@@ -80,6 +83,7 @@ export default function AdminDashboard() {
     try {
       const { error } = await supabase.from('gallery').delete().eq('id', id);
       if (error) throw error;
+      await publishChanges();
       fetchData();
     } catch (error: any) {
       alert('Error al eliminar foto: ' + error.message);

@@ -12,6 +12,9 @@ import Image from 'next/image';
 import { GalleryRow } from '@/types/database';
 // Icono para cerrar el modal
 import { X } from 'lucide-react';
+import BackgroundVideo from '@/components/BackgroundVideo';
+import { SESSION_VIDEO } from '@/lib/media';
+import { useDialog } from '@/lib/useDialog';
 
 export default function About({ galleryImages = [] }: { galleryImages?: GalleryRow[] }) {
   // Obtenemos los textos de la traducción actual
@@ -19,6 +22,7 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
   
   // Estado que controla si el modal de la galería de fotos está abierto o cerrado
   const [showGallery, setShowGallery] = useState(false);
+  const dialogRef = useDialog(showGallery, () => setShowGallery(false));
 
   return (
     <>
@@ -26,9 +30,9 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
       <section className="py-24 md:py-32 relative bg-black" id="about">
         
         {/* Imagen de fondo del estudio. Se usa opacidad baja (60%) para que no compita con el texto */}
-        <div
-          className="absolute inset-0 z-0 opacity-40 md:opacity-60 bg-[url('/estudio.jpg')] bg-cover bg-center bg-no-repeat"
-        />
+        <div className="absolute inset-0 z-0 opacity-40 md:opacity-60">
+          <Image src="/estudio.jpg" alt="" fill sizes="100vw" quality={60} className="object-cover" />
+        </div>
         {/* Gradiente oscuro sobre la imagen para mejorar la lectura del texto */}
         <div className="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black z-0" />
 
@@ -90,17 +94,17 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
                     alt="Daniel Angulo" 
                     fill 
                     className="object-cover" 
-                    // priority ayuda a que la imagen principal cargue más rápido
-                    priority 
                     sizes="(max-width: 768px) 50vw, 300px" 
                   />
                 </div>
                 
                 {/* Foto secundaria (Botón para abrir galería) */}
                 {/* Al hacer onClick, abrimos el estado 'showGallery' */}
-                <div 
-                  className="flex-[2] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-surface relative shadow-2xl group cursor-pointer" 
-                  onClick={() => galleryImages.length > 0 && setShowGallery(true)}
+                <button
+                  type="button"
+                  disabled={galleryImages.length === 0}
+                  className="flex-[2] w-full rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-surface relative shadow-2xl group"
+                  onClick={() => setShowGallery(true)}
                 >
                   <Image 
                     src="/daniel2.jpg" 
@@ -112,29 +116,19 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
                   
                   {/* Capa oscura (overlay) que aparece al pasar el ratón (hover) */}
                   {galleryImages.length > 0 && (
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-300">
                       <span className="text-white text-xs md:text-sm font-medium bg-black/60 px-3 md:px-4 py-1.5 md:py-2 rounded-full backdrop-blur-sm">
                         {/* Texto de "Ver más fotos" que viene del archivo de idiomas */}
                         {t.gallery.morePhotos.replace('{count}', String(galleryImages.length))}
                       </span>
                     </div>
                   )}
-                </div>
+                </button>
               </div>
 
               {/* Columna Derecha (Video de sesión) */}
               <div className="h-full rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-surface relative mt-8 md:mt-12 shadow-2xl">
-                {/* Video optimizado para móviles: muted y playsInline evitan que se abra en pantalla completa en iPhone */}
-                <video 
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline 
-                  // Usamos un poster si tuvieras uno, si no el video carga normal
-                  className="absolute inset-0 w-full h-full object-cover"
-                >
-                  <source src="/video2.mp4" type="video/mp4" />
-                </video>
+                <BackgroundVideo sources={SESSION_VIDEO} />
               </div>
             </motion.div>
 
@@ -162,11 +156,18 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
               // onClick={e => e.stopPropagation()} evita que al hacer click dentro de la caja se cierre el modal
-              className="bg-surface relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-[1.5rem] md:rounded-[2rem] border border-white/10 shadow-2xl p-6 md:p-8"
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="gallery-title"
+              tabIndex={-1}
+              className="outline-none bg-surface relative w-full max-w-6xl max-h-[90dvh] overflow-hidden flex flex-col rounded-[1.5rem] md:rounded-[2rem] border border-white/10 shadow-2xl p-6 md:p-8"
               onClick={e => e.stopPropagation()}
             >
               {/* Botón X para cerrar (Esquina superior derecha) */}
               <button
+                type="button"
+                aria-label={t.common.close}
                 onClick={() => setShowGallery(false)}
                 className="absolute top-4 right-4 md:top-6 md:right-6 z-10 bg-black/60 hover:bg-black/80 p-2 rounded-full text-white transition-colors border border-white/10"
               >
@@ -174,15 +175,16 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
               </button>
 
               {/* Título del Modal */}
-              <h2 className="text-2xl md:text-3xl font-semibold text-primary mb-6 md:mb-8 pr-12">{t.gallery.title}</h2>
+              <h2 id="gallery-title" className="text-2xl md:text-3xl font-semibold text-primary mb-6 md:mb-8 pr-12">{t.gallery.title}</h2>
 
               {/* Grid (Grilla) de las imágenes de la galería (1 columna móvil, 2 tablet, 3 escritorio) */}
+              <div className="overflow-y-auto overscroll-contain">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                 {galleryImages.map((img, idx) => (
                   <div key={img.id} className="relative aspect-square rounded-xl md:rounded-2xl overflow-hidden bg-black border border-white/5 shadow-lg group">
                     <Image
                       src={img.image_url}
-                      alt={`Gallery ${idx}`}
+                      alt={t.gallery.photoAlt.replace('{n}', String(idx + 1))}
                       fill
                       // loading lazy hace que las fotos no carguen todas de golpe (optimiza rendimiento)
                       loading="lazy"
@@ -192,6 +194,7 @@ export default function About({ galleryImages = [] }: { galleryImages?: GalleryR
                     />
                   </div>
                 ))}
+              </div>
               </div>
             </motion.div>
           </motion.div>

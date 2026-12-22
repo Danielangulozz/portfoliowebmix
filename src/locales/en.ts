@@ -2,7 +2,22 @@ export const en = {
   nav: {
     about: 'About Me',
     portfolio: 'Portfolio',
-    contact: 'Contact'
+    contact: 'Contact',
+    label: 'Main',
+    skip: 'Skip to content'
+  },
+  common: {
+    close: 'Close'
+  },
+  ab: {
+    title: 'A/B Comparison',
+    hint: 'Slide to hear the difference the mix makes',
+    play: 'Play comparison',
+    pause: 'Pause comparison',
+    slider: 'Balance between the unmixed and the mastered version',
+    matched: 'Loudness matched, so you compare only the sound.',
+    loading: 'Loading audio…',
+    error: 'The audio could not be loaded. Please try again.'
   },
   hero: {
     subtitle: 'Producer • Mixing • Mastering • Recording',
@@ -31,14 +46,14 @@ export const en = {
     description: 'Explore some of the productions where I have contributed my vision and technique.',
     coverPlaceholder: 'No Cover',
     listenSpotify: 'Listen on Spotify',
-    abComparison: 'A/B Comparison',
     aboutProject: 'About the Project',
     viewDetails: 'View Details'
   },
   gallery: {
     title: 'Studio Gallery',
     morePhotos: '+ {count} Photos',
-    morePhotosSoon: 'More photos soon...'
+    morePhotosSoon: 'More photos soon...',
+    photoAlt: 'Daniel Angulo in the studio, photo {n}'
   },
   playlist: {
     title: 'My Collaborations',

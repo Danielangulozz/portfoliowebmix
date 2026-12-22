@@ -1,36 +1,32 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
-import { usePathname } from 'next/navigation';
+
+const LANGUAGES = [
+  { id: 'es', label: 'Español' },
+  { id: 'en', label: 'English' },
+] as const;
 
 export default function LanguageSelector() {
   const { language, setLanguage } = useLanguage();
-  const pathname = usePathname();
-
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
 
   return (
-    <div className="fixed top-6 right-6 z-50 flex items-center bg-black/50 backdrop-blur-xl border border-white/10 rounded-full p-1 shadow-2xl">
-      <button
-        onClick={() => setLanguage('es')}
-        className={`px-2 py-2 text-xs font-semibold tracking-widest uppercase rounded-full transition-all duration-300 ${language === 'es'
-          ? 'bg-white text-black shadow-md'
-          : 'text-zinc-500 hover:text-white'
-          }`}
-      >
-        ES
-      </button>
-      <button
-        onClick={() => setLanguage('en')}
-        className={`px-2 py-2 text-xs font-semibold tracking-widest uppercase rounded-full transition-all duration-300 ${language === 'en'
-          ? 'bg-white text-black shadow-md'
-          : 'text-zinc-500 hover:text-white'
-          }`}
-      >
-        EN
-      </button>
+    <div className="flex items-center bg-black/50 border border-white/10 rounded-full p-1">
+      {LANGUAGES.map(({ id, label }) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => setLanguage(id)}
+          aria-label={label}
+          aria-pressed={language === id}
+          className={`min-w-9 h-9 px-2 text-xs font-semibold tracking-widest uppercase rounded-full transition-all duration-300 ${language === id
+            ? 'bg-white text-black shadow-md'
+            : 'text-zinc-400 hover:text-white'
+            }`}
+        >
+          {id}
+        </button>
+      ))}
     </div>
   );
 }
